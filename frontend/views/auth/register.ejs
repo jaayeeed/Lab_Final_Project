@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<div class="card narrow">
+  <h1>Register</h1>
+  <p class="muted">Everyone who signs up is a voter.</p>
+  <% if (errors.length) { %>
+    <div class="alert error"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>
+  <form method="post" action="/register">
+    <label>Full name <input name="name" required value="<%= values.name || '' %>"></label>
+    <label>Email <input type="email" name="email" required value="<%= values.email || '' %>"></label>
+    <label>Student ID (8 digits)
+      <input name="studentId" required pattern="\d{8}" maxlength="8" inputmode="numeric" value="<%= values.studentId || '' %>">
+    </label>
+    <label>Password (min 8 characters) <input type="password" name="password" required minlength="8"></label>
+    <button class="btn">Create account</button>
+  </form>
+  <p class="muted">Already registered? <a href="/login">Login</a></p>
+</div>
+<%- include('../partials/footer') %>

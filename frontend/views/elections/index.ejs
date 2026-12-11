@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<h1>Elections</h1>
+<p class="muted">Status is computed by the server at <%= fmt(now) %>.</p>
+<% const sections = [['running','Running'],['upcoming','Upcoming'],['closed','Closed']]; %>
+<% sections.forEach(([key, label]) => { %>
+  <section>
+    <h2><%= label %> <span class="count"><%= groups[key].length %></span></h2>
+    <% if (!groups[key].length) { %><p class="muted">No <%= label.toLowerCase() %> elections.</p><% } %>
+    <div class="grid">
+      <% groups[key].forEach(e => { %>
+        <a class="card election" href="/elections/<%= e._id %>">
+          <div class="row"><strong><%= e.title %></strong><%- include('../partials/badge', { status: e.status }) %></div>
+          <div class="muted small">Start: <%= fmt(e.startAt) %><br>End: <%= fmt(e.endAt) %></div>
+          <div class="small"><%= e.candidateCount %> candidate(s)
+            <% if (e.hasVoted) { %> · <span class="ok">✓ You voted</span><% } %></div>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+<% }) %>
+<%- include('../partials/footer') %>

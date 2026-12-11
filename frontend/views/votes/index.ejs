@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h1>My votes</h1>
+<p class="muted">Elections you have voted in. Your choice of candidate is secret and is never shown here.</p>
+<% if (!votes.length) { %>
+  <div class="card"><p>You haven't voted in any election yet. <a href="/elections">See elections</a></p></div>
+<% } else { %>
+  <table class="table">
+    <thead><tr><th>Election</th><th>Voted at</th><th>Receipt code</th></tr></thead>
+    <tbody>
+      <% votes.forEach(v => { %>
+        <tr>
+          <td><a href="/elections/<%= v.election._id %>"><%= v.election.title %></a></td>
+          <td><%= fmt(v.votedAt) %></td>
+          <td><code><%= v.receiptCode %></code></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/footer') %>

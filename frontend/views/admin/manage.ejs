@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<p><a href="/admin">← Dashboard</a></p>
+<div class="row"><h1><%= election.title %></h1><%- include('../partials/badge', { status }) %></div>
+<p class="muted">Start: <%= fmt(election.startAt) %> · End: <%= fmt(election.endAt) %></p>
+<% const editable = status === 'upcoming'; %>
+<% if (editable && candidates.length < 2) { %>
+  <div class="alert error">This election needs at least 2 candidates before its start time, otherwise it will be cancelled.</div>
+<% } %>
+<% if (!editable) { %>
+  <div class="alert info">The election has started — candidates can no longer be added or removed.</div>
+<% } %>
+
+<h2>Candidates <span class="count"><%= candidates.length %></span></h2>
+<table class="table">
+  <thead><tr><th>Name</th><th>Manifesto</th><th></th></tr></thead>
+  <tbody>
+  <% candidates.forEach(c => { %>
+    <tr>
+      <td><%= c.name %></td>
+      <td class="small"><%= c.manifesto %></td>
+      <td><% if (editable) { %>
+        <form method="post" action="/admin/elections/<%= election._id %>/candidates/<%= c._id %>/delete" class="inline">
+          <button class="btn danger small" onclick="return confirm('Remove this candidate?')">Remove</button>
+        </form>
+      <% } %></td>
+    </tr>
+  <% }) %>
+  <% if (!candidates.length) { %><tr><td colspan="3" class="muted">No candidates yet.</td></tr><% } %>
+  </tbody>
+</table>
+
+<% if (editable) { %>
+  <div class="card narrow">
+    <h3>Add candidate</h3>
+    <form method="post" action="/admin/elections/<%= election._id %>/candidates">
+      <label>Name <input name="name" required></label>
+      <label>Manifesto <textarea name="manifesto" rows="3"></textarea></label>
+      <button class="btn">Add candidate</button>
+    </form>
+  </div>
+  <form method="post" action="/admin/elections/<%= election._id %>/delete" style="margin-top:1rem">
+    <button class="btn danger" onclick="return confirm('Delete this election?')">Delete election</button>
+  </form>
+<% } %>
+<p style="margin-top:1rem"><a href="/elections/<%= election._id %>">View voter page / results →</a></p>
+<%- include('../partials/footer') %>

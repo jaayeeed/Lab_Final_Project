@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<div class="card narrow">
+  <h1>Login</h1>
+  <% if (expired) { %><div class="alert error">Your session expired after 20 minutes. Please log in again.</div><% } %>
+  <% if (error) { %><div class="alert error"><%= error %></div><% } %>
+  <form method="post" action="/login">
+    <label>Email <input type="email" name="email" required value="<%= values.email || '' %>"></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button class="btn">Login</button>
+  </form>
+  <p class="muted">No account? <a href="/register">Register as a voter</a></p>
+</div>
+<%- include('../partials/footer') %>

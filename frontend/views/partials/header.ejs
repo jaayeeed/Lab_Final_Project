@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Club Voting</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">🗳️ Club Voting</a>
+  <nav>
+    <% if (currentUser) { %>
+      <% if (currentUser.role === 'admin') { %><a href="/admin">Admin</a><% } %>
+      <a href="/elections">Elections</a>
+      <% if (currentUser.role === 'voter') { %><a href="/my-votes">My votes</a><% } %>
+      <span class="who"><%= currentUser.name %> <span class="role"><%= currentUser.role %></span></span>
+      <% if (authMode !== 'stub') { %>
+        <form method="post" action="/logout" class="inline"><button class="link">Logout</button></form>
+      <% } %>
+    <% } else { %>
+      <a href="/login">Login</a><a href="/register">Register</a>
+    <% } %>
+  </nav>
+</header>
+<% if (authMode === 'stub') { %><div class="stub">STUB LOGIN MODE — current user is hard-coded (set AUTH_MODE=real in .env)</div><% } %>
+<main class="container">
+<% if (flash) { %><div class="alert <%= flash.type %>"><%= flash.msg %></div><% } %>

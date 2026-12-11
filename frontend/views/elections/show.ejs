@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<p><a href="/elections">← All elections</a></p>
+<div class="row"><h1><%= election.title %></h1><%- include('../partials/badge', { status }) %></div>
+<p class="muted">Start: <%= fmt(election.startAt) %> · End: <%= fmt(election.endAt) %></p>
+
+<% if (status === 'cancelled') { %>
+  <div class="alert error">This election did not have at least 2 candidates by its start time, so voting is not available.</div>
+<% } %>
+
+<% if (myVote) { %>
+  <div class="alert success">You voted on <%= fmt(myVote.votedAt) %>. Receipt: <code><%= myVote.receiptCode %></code>. Votes cannot be changed.</div>
+<% } %>
+
+<% if (status === 'closed' && results) { %>
+  <h2>Results <span class="count"><%= results.total %> vote(s)</span></h2>
+  <div class="card">
+    <% results.forEach((c, i) => { %>
+      <div class="result">
+        <div class="row"><span><%= i === 0 && c.votes > 0 ? '🏆 ' : '' %><strong><%= c.name %></strong></span><span><%= c.votes %> (<%= c.pct %>%)</span></div>
+        <div class="bar"><div style="width: <%= c.pct %>%"></div></div>
+      </div>
+    <% }) %>
+  </div>
+<% } else { %>
+  <% if (status !== 'closed') { %><p class="muted">Results are shown only after voting closes.</p><% } %>
+  <% const canVote = status === 'running' && !myVote && currentUser.role === 'voter'; %>
+  <form method="post" action="/elections/<%= election._id %>/vote">
+    <h2>Candidates</h2>
+    <div class="grid">
+      <% candidates.forEach(c => { %>
+        <label class="card candidate <%= canVote ? 'selectable' : '' %>">
+          <% if (canVote) { %><input type="radio" name="candidateId" value="<%= c._id %>" required><% } %>
+          <strong><%= c.name %></strong>
+          <p class="small"><%= c.manifesto || 'No manifesto provided.' %></p>
+        </label>
+      <% }) %>
+    </div>
+    <% if (!candidates.length) { %><p class="muted">No candidates yet.</p><% } %>
+    <% if (canVote) { %>
+      <button class="btn" onclick="return confirm('Submit your vote? It cannot be changed afterwards.')">Cast my vote</button>
+    <% } else if (status === 'upcoming') { %>
+      <p class="muted">Voting opens at <%= fmt(election.startAt) %>.</p>
+    <% } %>
+  </form>
+<% } %>
+<%- include('../partials/footer') %>

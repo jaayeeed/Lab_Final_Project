@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<div class="card narrow center">
+  <h1>✅ Vote recorded</h1>
+  <p>Election: <strong><%= vote.election.title %></strong></p>
+  <p>Your receipt code</p>
+  <div class="receipt"><%= vote.receiptCode %></div>
+  <p class="muted small">Cast at <%= fmt(vote.votedAt) %>. Keep this code as proof that you voted. Your vote cannot be changed.</p>
+  <a class="btn" href="/my-votes">Go to My votes</a>
+</div>
+<%- include('../partials/footer') %>

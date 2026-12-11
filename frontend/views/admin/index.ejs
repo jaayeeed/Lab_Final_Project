@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<div class="row"><h1>Admin dashboard</h1><a class="btn" href="/admin/elections/new">+ New election</a></div>
+<table class="table">
+  <thead><tr><th>Title</th><th>Status</th><th>Start</th><th>End</th><th>Candidates</th><th>Votes</th><th></th></tr></thead>
+  <tbody>
+  <% elections.forEach(e => { %>
+    <tr>
+      <td><%= e.title %></td>
+      <td><%- include('../partials/badge', { status: e.status }) %></td>
+      <td><%= fmt(e.startAt) %></td>
+      <td><%= fmt(e.endAt) %></td>
+      <td><%= e.candidateCount %><% if (e.status === 'upcoming' && e.candidateCount < 2) { %> <span class="warn">⚠ needs ≥2</span><% } %></td>
+      <td><%= e.voteCount %></td>
+      <td><a href="/admin/elections/<%= e._id %>">Manage</a></td>
+    </tr>
+  <% }) %>
+  <% if (!elections.length) { %><tr><td colspan="7" class="muted">No elections yet.</td></tr><% } %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<p><a href="/admin">← Dashboard</a></p>
+<div class="card narrow">
+  <h1>New election</h1>
+  <% if (errors.length) { %>
+    <div class="alert error"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>
+  <form method="post" action="/admin/elections">
+    <label>Title <input name="title" required value="<%= values.title || '' %>"></label>
+    <label>Start time <input type="datetime-local" name="startAt" required value="<%= values.startAt || '' %>"></label>
+    <label>End time <input type="datetime-local" name="endAt" required value="<%= values.endAt || '' %>"></label>
+    <button class="btn">Create election</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>
